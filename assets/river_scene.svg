@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdeeff" />
+      <stop offset="100%" stop-color="#eef8ff" />
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78bddf" />
+      <stop offset="100%" stop-color="#3f9bc8" />
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="220" fill="url(#sky)" />
+  <path d="M0 115 C120 95 210 145 340 120 C470 95 560 150 700 120 C780 105 860 110 920 95 L920 220 L0 220Z" fill="#9dcf8f" />
+  <path d="M0 145 C140 120 260 175 380 150 C520 122 640 190 920 155 L920 220 L0 220Z" fill="url(#water)" opacity="0.9" />
+  <path d="M0 162 C150 137 250 180 390 158 C530 139 700 205 920 168" fill="none" stroke="#e7fbff" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+
+  <g fill="#1f5b7c" opacity="0.8">
+    <ellipse cx="215" cy="168" rx="18" ry="9" />
+    <polygon points="230,168 245,160 245,176" />
+    <circle cx="210" cy="166" r="1.5" fill="#fff" />
+  </g>
+  <g fill="#1f5b7c" opacity="0.72">
+    <ellipse cx="475" cy="177" rx="14" ry="7" />
+    <polygon points="487,177 498,170 498,184" />
+    <circle cx="472" cy="175" r="1.3" fill="#fff" />
+  </g>
+  <g fill="#265f7a" opacity="0.65">
+    <ellipse cx="712" cy="181" rx="11" ry="6" />
+    <polygon points="722,181 732,175 732,187" />
+    <circle cx="709" cy="179.8" r="1.1" fill="#fff" />
+  </g>
+</svg>

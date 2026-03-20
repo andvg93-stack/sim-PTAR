@@ -1,0 +1,141 @@
+Original prompt: usando las instrucciones dadas en [especificacion_codex_simulador_ptar.md](especificacion_codex_simulador_ptar.md) crea el programa allí especificado
+
+## Log
+- Se inicia implementación completa de PTAR EduLab desde cero.
+- Se selecciona arquitectura SPA vanilla JS modular (HTML + CSS + módulos ES).
+- Se implementará flujo: Inicio -> Construcción -> Operación semanal -> Resumen final.
+- Se añadirá motor de simulación con 7 parámetros, eventos, módulos, mantenimiento, impacto ambiental, costos y cumplimiento normativo.
+- Se agregarán minijuegos de coagulación y cloración con selección de dosis y costos.
+- Se preparará exportación CSV y prueba automatizada con Playwright client de la skill.
+- Implementados `index.html`, `styles.css`, `src/config.js`, `src/simulation.js`, `src/main.js`.
+- Implementado layout de 3 columnas en operación, header de métricas y footer didáctico con glosario y bitácora.
+- Implementado motor semanal completo con:
+  - variabilidad de influente,
+  - eventos externos,
+  - regla de ecualización,
+  - degradación/mantenimiento,
+  - penalización por estado de equipos,
+  - cálculo de impacto ambiental y cumplimiento normativo.
+- Implementados minijuegos (modales) de coagulación y cloración con dosis, efectos y costos.
+- Implementada exportación CSV con historial semanal.
+- Integrado `window.render_game_to_text` y `window.advanceTime` para test loop.
+- Preparado flujo automatizado Playwright en `tests/run_playwright_flow.ps1` con acciones de teclado en una sola sesión.
+- Instalado `playwright` y binarios Chromium.
+- Prueba end-to-end ejecutada; artefactos creados en `output/web-game/full_flow/`.
+- Arte generado con `imagegen` (OpenAI Image API) y guardado en `output/imagegen/`:
+  - `river_receiver.png`
+  - `ptar_module_strip.png`
+  - `lab_coag_icon.png`
+  - `lab_chlor_icon.png`
+  - `water_flow_texture.png`
+- Assets integrados a UI y optimizados en `assets/` (PNG comprimidos y redimensionados).
+- Re-ejecutado Playwright tras integración visual: flujo completo sigue pasando y llega a pantalla final.
+- Refactor mayor de UI de operación a 2 columnas:
+  - columna izquierda dominante con escena isométrica CSS interactiva,
+  - columna derecha con panel contextual dinámico (arriba) + panel fijo de acciones (abajo).
+- Eliminada columna izquierda operativa previa y eliminado footer fijo de operación.
+- Eliminada dependencia de pantalla de construcción en flujo principal; ahora inicio -> operación.
+- Inicio de operación con planta vacía; instalación/retiro de módulos desde vista contextual `Equipment store`.
+- Implementados hotspots de módulos y río con selección, tooltip y vista contextual de detalle/impacto.
+- Header compactado para ganar altura útil de escena.
+- Añadido `?testMode=operate` para validación determinística por clic.
+- Extendido `render_game_to_text` con aserciones UI:
+  - `activeContextView`
+  - `selectedModuleId`
+  - `selectedSceneTarget`
+  - `hasLegacyLeftColumn`
+  - `controlPanelSplit`
+- Añadidas pruebas Playwright de clic:
+  - `tests/run_playwright_click_checks.ps1`
+  - `tests/actions_click_idle.json`
+  - `tests/run_playwright_all.ps1`
+- Verificado:
+  - checks de clic (paneles, módulo, río, execute week),
+  - regresión full-flow 12 semanas.
+
+## TODO
+- Ajustar arte final manual cuando el usuario aporte los recursos definitivos.
+- Refinar distribución/ocupación visual de unidades isométricas para mayor fidelidad arquitectónica.
+- Nueva app standalone implementada: `scene_editor.html` (separada del simulador).
+- Anadidos `scene_editor.css` y `src/scene_editor.js` con editor 2D puro:
+  - workspace fijo 1000x650,
+  - capa de fondo unica + capas de equipos,
+  - drag, resize con handles, seleccion, z-level, bloqueo/visibilidad,
+  - atajos teclado (flechas, Shift+flechas, Delete, Ctrl+D),
+  - panel de capas y panel de propiedades numericas.
+- Implementado export/import JSON de escena (`ptar-edulab-scene-v1`) con `imageData` embebido.
+- Implementado export opcional para simulador (`ptar-simulator-scene-v1`).
+- Pruebas Playwright del editor anadidas:
+  - `tests/scene_editor_playwright.mjs`
+  - `tests/run_playwright_scene_editor.ps1`
+- Integrado en suite general:
+  - `tests/run_playwright_all.ps1` ahora ejecuta tambien validaciones del editor.
+- Validacion completada con artefactos:
+  - `output/scene-editor/shot-final.png`
+  - `output/scene-editor/state-final.json`
+- TODO adicional: mapear `ptar-simulator-scene-v1` en la vista de operacion para cargar escena editada en runtime.
+- Update scene editor (2026-03-06) para vinculo directo con equipos del simulador:
+  - Control nuevo por lista cerrada de modulos (`SIM_CONFIG.modules`) en lugar de upload libre de equipos.
+  - Flujo nuevo: seleccionar modulo y cargar una sola imagen para ese modulo.
+  - Restriccion de 1 item por modulo; recarga de imagen reemplaza el sprite existente.
+  - Export de escena y export simulador ahora incluyen `moduleId` y `sceneTarget: module:<id>`.
+  - Import de escena filtra items sin mapeo a modulo valido.
+  - Prueba Playwright `tests/scene_editor_playwright.mjs` actualizada y validada OK.
+- Update simulador (2026-03-06) para consumir escena exportada:
+  - Integrada carga runtime de `output/scene-editor/ptar_simulator_scene.json` en `src/main.js`.
+  - Si el archivo existe y es valido, aplica fondo exportado y sprites por `moduleId` con `x/y/width/height/z`.
+  - Si falta o falla, fallback automatico a placeholders CSS anteriores.
+  - Pruebas de regresion ejecutadas OK:
+    - `tests/run_playwright_click_checks.ps1`
+    - `tests/run_playwright_flow.ps1`
+- Update simulador/editor (2026-03-06) para overlays, store popup y aspect ratio:
+  - Overlay ISO de sprites de escena ahora solo aparece en `hover` o cuando el equipo esta seleccionado.
+  - Equipo `hovered` y equipo seleccionado ignoran temporalmente `z-level` y se renderizan por encima del resto.
+  - `Equipment store` ya no ocupa la columna derecha del simulador; abre una ventana secundaria con fichas sincronizadas.
+  - La escena 2D del simulador ahora mantiene el `aspect-ratio` del workspace exportado y usa `contain` para evitar stretch.
+  - El scene editor fuerza `lockAspect` en equipos y renderiza sprites con `object-fit: contain`.
+  - La prueba del editor ahora exporta tambien `output/scene-editor/ptar_simulator_scene.json`.
+  - Validado OK con:
+    - `tests/run_playwright_click_checks.ps1`
+    - `tests/run_playwright_scene_editor.ps1`
+    - chequeo visual manual en `output/manual-checks/`
+- Ajuste adicional simulador (2026-03-09):
+  - Eliminado el borde azul base de `.iso-unit`; solo quedan estados visibles en `hover`/seleccion.
+  - Click en fondo no interactivo del escenario ahora limpia seleccion y cambia el panel derecho a `Parameters`.
+  - Anadida prueba dedicada `tests/simulator_scene_deselect_playwright.mjs` porque el `web_game_playwright_client` no puede simular clics DOM en apps sin canvas.
+  - Revalidado OK con `tests/run_playwright_click_checks.ps1`.
+- Ajuste editor/simulador preview (2026-03-09):
+  - El editor ahora conserva `sourceWidth/sourceHeight` por sprite y usa esa relacion nativa para `lockAspect`.
+  - Esto evita que un sprite previamente deformado siga preservando la deformacion al redimensionarse.
+  - El preview del editor se acerco mas al simulador: `contain`, `object-position:center`, overlay inferior al hacer hover/seleccion.
+  - Export JSON de escena y simulator JSON incluyen `sourceWidth/sourceHeight`.
+  - Revalidado OK con `tests/run_playwright_scene_editor.ps1`.
+- Ajuste alertas operativas (2026-03-09):
+  - `Sobrecarga organica` ya no usa el afluente bruto; ahora se calcula con el agua que realmente entra a cada modulo, despues del pretratamiento.
+  - La degradacion extra por sobrecarga en biologicos y filtros tambien se alinea con esa carga real de entrada.
+  - `Riesgo de colmatacion` ahora aparece tanto por evento `clogging` como por turbidez alta real a la entrada del filtro.
+  - Se agrego `getModuleOperationSnapshot` en `src/simulation.js` para compartir la logica entre motor y UI.
+  - Se anadio regresion dirigida `tests/alerts_logic.mjs`.
+  - Validado OK con `node tests/alerts_logic.mjs` y `tests/run_playwright_click_checks.ps1`.
+- Ajuste pantalla final (2026-03-09):
+  - Anadida accion `Exportar resultados CSV` junto a `Reiniciar simulacion` en el resumen final de 12 semanas.
+  - Reutilizada la misma logica `downloadCSV()` del panel de operacion para no duplicar comportamiento.
+  - Anadido contenedor `.final-actions` para alinear ambos botones.
+- Ajuste ecualizador (2026-03-09):
+  - El modulo `equalization` ahora amortigua picos operativos de pH, DBO, SST y turbidez antes del tren de tratamiento.
+  - Se mantiene la amortiguacion de eventos ya existente y se anade proteccion de desgaste aguas abajo: `-1` punto semanal en sedimentacion, biologicos y filtracion.
+  - `prepareWeek()` ahora conserva `rawInfluent` y `influent` ecualizado para reflejar `bruto -> ecualizado` en UI.
+  - La UI muestra el efecto en `Parameters`, `Summary` y en el detalle del propio ecualizador.
+  - `bootInTestMode()` ahora instala `equalization` para validar visualmente el panel.
+  - Revalidado OK con `node tests/alerts_logic.mjs`, `tests/run_playwright_click_checks.ps1` y `tests/run_playwright_flow.ps1`.
+- Ajuste layout/paneles (2026-03-20):
+  - Eliminada por completo la columna derecha de operacion en `index.html`; la escena ahora ocupa el ancho principal y los botones se movieron a una barra superior.
+  - Los botones de vistas ahora abren ventanas independientes sincronizadas desde `src/main.js` en lugar de depender de `#context-panel`.
+  - Click en un equipo abre su detalle en ventana aparte; click en el rio abre impacto ambiental en otra ventana.
+  - Click en fondo no interactivo del escenario limpia la seleccion, cierra ventanas de detalle de escena y deja `activeContextView = parameters`.
+  - Actualizada la regresion de clics para esperar ausencia de split derecho y presencia de barra superior.
+- Ajuste detalle de equipos (2026-03-20):
+  - El detalle de equipos ya no abre ventana aparte; ahora usa el mismo modal sobre la escena que los laboratorios.
+  - El modal de detalle permite clic fuera de la tarjeta para que el fondo del escenario siga recibiendo el clic y quite la seleccion.
+  - `Esc` o clic en fondo con detalle abierto vuelven a `parameters` y limpian seleccion.
+  - Revalidado OK con `tests/run_playwright_click_checks.ps1` y `tests/run_playwright_flow.ps1`.

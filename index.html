@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTAR EduLab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>PTAR EduLab</h1>
+          <p class="subtitle">Simulador educativo de operacion y diseno de PTAR</p>
+        </div>
+        <div class="header-metrics">
+          <div class="metric-chip"><span>Semana</span><strong id="metric-week">0/12</strong></div>
+          <div class="metric-chip"><span>Evento</span><strong id="metric-event">-</strong></div>
+          <div class="metric-chip"><span>Cumplimiento</span><strong id="metric-compliance">0%</strong></div>
+          <div class="metric-chip"><span>Impacto</span><strong id="metric-impact">0</strong></div>
+          <div class="metric-chip"><span>Costos</span><strong id="metric-cost">$0</strong></div>
+        </div>
+      </header>
+
+      <main id="screen-container">
+        <section id="screen-start" class="screen active">
+          <div class="card start-card">
+            <h2>Configuracion inicial</h2>
+            <p>Seleccione modo de operacion para el escenario mixto de 12 semanas.</p>
+
+            <label>Escenario
+              <select id="start-scenario">
+                <option value="mixed" selected>Mixto</option>
+              </select>
+            </label>
+
+            <label>Presupuesto inicial
+              <select id="start-budget">
+                <option value="ample">Amplio</option>
+                <option value="tight" selected>Ajustado</option>
+                <option value="minimum">Minimo</option>
+              </select>
+            </label>
+
+            <label>Modo normativo
+              <select id="start-norm">
+                <option value="basic">Basica</option>
+                <option value="standard" selected>Estandar</option>
+                <option value="strict">Estricta</option>
+              </select>
+            </label>
+
+            <button id="btn-start-build" class="btn primary">Iniciar operacion</button>
+          </div>
+        </section>
+
+        <section id="screen-operate" class="screen">
+          <div class="operate-layout">
+            <section class="card scene-column">
+              <section id="action-panel" class="card action-panel top-action-bar">
+                <div class="action-bar-head">
+                  <h3>Paneles y acciones</h3>
+                  <p>Abra cada vista en una ventana independiente.</p>
+                </div>
+                <div class="action-grid">
+                  <button class="btn" id="action-view-parameters" data-view="parameters">Parametros</button>
+                  <button class="btn" id="action-view-maintenance" data-view="maintenance">Mantenimiento</button>
+                  <button class="btn" id="action-view-chemicals" data-view="chemicals">Quimicos</button>
+                  <button class="btn" id="action-view-summary" data-view="summary">Resumen</button>
+                  <button class="btn" id="action-view-coag" data-view="coagLab">Lab coagulacion</button>
+                  <button class="btn" id="action-view-chlor" data-view="chlorLab">Lab cloracion</button>
+                  <button class="btn" id="action-view-store" data-view="store">Tienda equipos</button>
+                  <button class="btn" id="action-view-export" data-view="export">Exportar CSV</button>
+                  <button class="btn" id="action-view-glossary" data-view="glossary">Glosario</button>
+                  <button class="btn primary execute-week-btn" id="action-run-week" data-action="run-week">Ejecutar semana</button>
+                </div>
+              </section>
+              <div class="scene-head">
+                <h3>Entorno isometrico de PTAR</h3>
+                <p>Inspeccione unidades y riesgos directamente en la planta.</p>
+              </div>
+              <div id="iso-scene" class="iso-scene">
+                <img id="iso-scene-bg" class="iso-scene-bg" alt="" />
+                <div class="iso-grid"></div>
+                <div class="iso-piping"></div>
+                <div class="iso-river"></div>
+                <button id="river-hotspot" class="river-hotspot" type="button" title="Descarga al rio receptor">Rio receptor</button>
+                <div id="iso-modules-layer" class="iso-modules-layer"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="screen-final" class="screen">
+          <div class="card final-card">
+            <h2>Resumen final de PTAR EduLab</h2>
+            <div id="final-summary"></div>
+            <table class="quality-table compact">
+              <thead>
+                <tr>
+                  <th>Semana</th>
+                  <th>Evento</th>
+                  <th>Cumplimiento</th>
+                  <th>Impacto</th>
+                  <th>Costo acum.</th>
+                </tr>
+              </thead>
+              <tbody id="final-table-body"></tbody>
+            </table>
+            <div class="final-actions">
+              <button class="btn" data-export-csv="1">Exportar resultados CSV</button>
+              <button id="btn-restart" class="btn primary">Reiniciar simulacion</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-content" class="modal-card"></div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

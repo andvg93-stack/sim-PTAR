@@ -1,0 +1,28 @@
+{
+  "mode": "scene-editor",
+  "workspace": {
+    "width": 1000,
+    "height": 650
+  },
+  "hasBackground": true,
+  "backgroundName": "river_receiver.png",
+  "equipmentCount": 2,
+  "selectedId": null,
+  "selectedName": null,
+  "selectedModuleId": null,
+  "selected": null,
+  "zOrder": [
+    {
+      "id": "eq-1773087467694-2",
+      "moduleId": "chlorination",
+      "name": "Cloracion",
+      "z": 1
+    },
+    {
+      "id": "eq-1773087467620-1",
+      "moduleId": "coagFloc",
+      "name": "Coagulacion-floculacion",
+      "z": 2
+    }
+  ]
+}

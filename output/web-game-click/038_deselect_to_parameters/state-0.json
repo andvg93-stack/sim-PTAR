@@ -1,0 +1,51 @@
+{
+  "coordinate_system": "UI layout DOM, not canvas; x increases right, y increases down.",
+  "screen": "operate",
+  "week": 1,
+  "totalWeeks": 12,
+  "activeContextView": "parameters",
+  "selectedModuleId": null,
+  "selectedSceneTarget": null,
+  "hasLegacyLeftColumn": false,
+  "controlPanelSplit": false,
+  "topActionBar": true,
+  "openInfoWindows": [],
+  "storeWindowOpen": false,
+  "sceneLayoutStatus": "ready",
+  "sceneLayoutModules": [
+    "activatedSludge",
+    "screens",
+    "primarySed",
+    "grit",
+    "equalization",
+    "aeratedLagoon",
+    "rapidFilter",
+    "npRemoval",
+    "trickling",
+    "coagFloc",
+    "chlorination",
+    "uv"
+  ],
+  "installedModules": [
+    "screens",
+    "equalization",
+    "primarySed",
+    "chlorination"
+  ],
+  "moduleHealth": {
+    "screens": 100,
+    "equalization": 100,
+    "primarySed": 100,
+    "chlorination": 100
+  },
+  "moduleWarnings": {
+    "screens": [],
+    "equalization": [],
+    "primarySed": [],
+    "chlorination": []
+  },
+  "equalizationApplied": true,
+  "historyLength": 0,
+  "impactScore": 0,
+  "totalCost": 130000
+}

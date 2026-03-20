@@ -1,0 +1,12 @@
+{
+  "hoverState": {
+    "unitZIndex": "5000",
+    "overlayOpacity": "1",
+    "overlayTransform": "matrix(1, 0, 0, 1, 0, 0)"
+  },
+  "selectedState": {
+    "isSelected": true,
+    "unitZIndex": "4500",
+    "overlayOpacity": "1"
+  }
+}

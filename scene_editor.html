@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTAR EduLab Scene Editor</title>
+    <link rel="stylesheet" href="./scene_editor.css" />
+  </head>
+  <body>
+    <div class="editor-shell">
+      <header class="editor-header">
+        <h1>PTAR EduLab Scene Editor</h1>
+        <p>2D composition tool for isometric-style artwork (workspace: 1000 x 650, simulator preview uses contain)</p>
+      </header>
+
+      <main class="editor-layout">
+        <aside class="panel layers-panel">
+          <div class="panel-head">
+            <h2>Layers</h2>
+            <button id="btn-reset-selection" class="btn ghost">Reset selection</button>
+          </div>
+          <div class="panel-sub">Background stays behind all equipment.</div>
+          <div id="layers-list" class="layers-list"></div>
+        </aside>
+
+        <section class="workspace-column">
+          <div class="workspace-stage">
+            <div id="workspace" class="workspace" tabindex="0" aria-label="Scene workspace"></div>
+          </div>
+          <div id="editor-status" class="status-bar">Ready.</div>
+        </section>
+
+        <aside class="panel properties-panel">
+          <h2>Controls</h2>
+          <div class="control-grid">
+            <button id="btn-load-bg" class="btn">Load background</button>
+            <label class="field-label" for="equipment-module-select">Simulator equipment</label>
+            <select id="equipment-module-select" class="select-input"></select>
+            <button id="btn-add-equipment" class="btn">Upload selected equipment image</button>
+            <button id="btn-duplicate" class="btn">Duplicate selected</button>
+            <button id="btn-delete" class="btn danger">Delete selected</button>
+            <button id="btn-forward" class="btn">Bring forward</button>
+            <button id="btn-backward" class="btn">Send backward</button>
+            <button id="btn-export-json" class="btn">Export scene JSON</button>
+            <button id="btn-export-sim" class="btn">Export simulator JSON</button>
+            <button id="btn-import-json" class="btn">Import scene JSON</button>
+          </div>
+
+          <h2>Selected Properties</h2>
+          <div id="empty-props" class="empty-props">No equipment selected.</div>
+          <div id="props-form" class="props-form hidden">
+            <label>Simulator module <input id="prop-module" type="text" readonly /></label>
+            <label>Name <input id="prop-name" type="text" /></label>
+            <label>Source file <input id="prop-source" type="text" readonly /></label>
+            <label>X <input id="prop-x" type="number" step="1" /></label>
+            <label>Y <input id="prop-y" type="number" step="1" /></label>
+            <label>Width <input id="prop-width" type="number" min="1" step="1" /></label>
+            <label>Height <input id="prop-height" type="number" min="1" step="1" /></label>
+            <label>Z level <input id="prop-z" type="number" min="0" step="1" /></label>
+            <label class="checkbox"><input id="prop-visible" type="checkbox" /> Visible</label>
+            <label class="checkbox"><input id="prop-locked" type="checkbox" /> Locked</label>
+            <label class="checkbox"><input id="prop-lock-aspect" type="checkbox" /> Lock aspect ratio</label>
+          </div>
+
+          <input id="bg-file-input" type="file" accept="image/*" class="hidden-input" />
+          <input id="equipment-file-input" type="file" accept="image/*" class="hidden-input" />
+          <input id="import-json-input" type="file" accept=".json,application/json" class="hidden-input" />
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./src/scene_editor.js"></script>
+  </body>
+</html>

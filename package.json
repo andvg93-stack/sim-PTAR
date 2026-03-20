@@ -1,0 +1,20 @@
+{
+  "name": "actividad1",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test:e2e": "powershell -ExecutionPolicy Bypass -File .\\tests\\run_playwright_all.ps1",
+    "test:scene-editor": "powershell -ExecutionPolicy Bypass -File .\\tests\\run_playwright_scene_editor.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
+}
