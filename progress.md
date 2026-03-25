@@ -139,3 +139,33 @@ Original prompt: usando las instrucciones dadas en [especificacion_codex_simulad
   - El modal de detalle permite clic fuera de la tarjeta para que el fondo del escenario siga recibiendo el clic y quite la seleccion.
   - `Esc` o clic en fondo con detalle abierto vuelven a `parameters` y limpian seleccion.
   - Revalidado OK con `tests/run_playwright_click_checks.ps1` y `tests/run_playwright_flow.ps1`.
+- Ajuste controles dentro de escena (2026-03-20):
+  - `#action-panel` se movio dentro de `#iso-scene` como overlay de botones iconicos sin texto visible.
+  - Los botones ahora usan SVG inline y chrome tipo pixel-art/bevel para acercarse a la referencia visual compartida.
+  - `Ejecutar semana` paso a un boton grande verde dentro de la escena.
+  - `renderTextState().topActionBar` ahora detecta `.scene-toolbar`.
+  - La prueba de deselect se actualizo para hacer clic en una zona libre del escenario y no sobre la nueva botonera.
+  - Revalidado OK con `tests/run_playwright_click_checks.ps1` y `tests/run_playwright_flow.ps1`.
+- Ajuste toolbar superior de escena (2026-03-20):
+  - Eliminados los botones iconicos de laboratorio de coagulacion y cloracion.
+  - Reacomodado `.scene-toolbar` para que todos los controles visibles queden alineados contra la franja superior de la escena.
+  - Revalidado OK con `tests/run_playwright_click_checks.ps1`.
+- Revision alertas (2026-03-20):
+  - Verificada la logica de alertas en `src/simulation.js`.
+  - `Sobrecarga organica` se confirma sobre el agua que entra al modulo biologico (`incomingWater.dbo > 250`), no sobre el afluente bruto global.
+  - Anadidas regresiones en `tests/alerts_logic.mjs` para:
+    - confirmar que `equalization` sola no borra falsamente la alerta organica,
+    - confirmar que `equalization + primarySed` si pueden quitarla en el influente base,
+    - verificar que `powerOutage` no alerte modulos no electricos,
+    - verificar que `clogging` no alerte modulos que no son filtracion.
+  - Revalidado OK con `node tests/alerts_logic.mjs`.
+- Ajuste fullscreen de operacion (2026-03-20):
+  - Eliminado el banner superior; las metricas pasaron a una barra inferior dentro de `#iso-scene`.
+  - La vista de operacion ahora usa `scene-viewport` + `fitSceneToViewport()` para ajustar la escena al viewport sin scroll.
+  - La escena y overlays internos (`scene-toolbar`, metricas, `river-hotspot`, `iso-unit`, placeholders) escalan con `--scene-scale`.
+  - Revalidado OK con `tests/run_playwright_click_checks.ps1` y `tests/run_playwright_flow.ps1`.
+- PDF de funcionamiento (2026-03-20):
+  - Instalada dependencia `reportlab` y `pypdf` para generacion y revision del PDF.
+  - Anadido generador `scripts/build_simulator_guide_pdf.py`.
+  - Generado `output/pdf/guia_funcionamiento_simulador_ptar_edulab.pdf` con 6 paginas, capturas actuales del simulador y explicacion completa del flujo, modulos, alertas, costos y resultados.
+  - Verificado visualmente renderizando paginas a `tmp/pdfs/guia_render/page-*.png`.

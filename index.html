@@ -8,20 +8,6 @@
   </head>
   <body>
     <div class="app-shell">
-      <header class="app-header">
-        <div>
-          <h1>PTAR EduLab</h1>
-          <p class="subtitle">Simulador educativo de operacion y diseno de PTAR</p>
-        </div>
-        <div class="header-metrics">
-          <div class="metric-chip"><span>Semana</span><strong id="metric-week">0/12</strong></div>
-          <div class="metric-chip"><span>Evento</span><strong id="metric-event">-</strong></div>
-          <div class="metric-chip"><span>Cumplimiento</span><strong id="metric-compliance">0%</strong></div>
-          <div class="metric-chip"><span>Impacto</span><strong id="metric-impact">0</strong></div>
-          <div class="metric-chip"><span>Costos</span><strong id="metric-cost">$0</strong></div>
-        </div>
-      </header>
-
       <main id="screen-container">
         <section id="screen-start" class="screen active">
           <div class="card start-card">
@@ -56,36 +42,94 @@
 
         <section id="screen-operate" class="screen">
           <div class="operate-layout">
-            <section class="card scene-column">
-              <section id="action-panel" class="card action-panel top-action-bar">
-                <div class="action-bar-head">
-                  <h3>Paneles y acciones</h3>
-                  <p>Abra cada vista en una ventana independiente.</p>
+            <section class="scene-column">
+              <div id="scene-viewport" class="scene-viewport">
+                <div id="iso-scene" class="iso-scene">
+                  <img id="iso-scene-bg" class="iso-scene-bg" alt="" />
+                  <div class="iso-grid"></div>
+                  <div class="iso-piping"></div>
+                  <div class="iso-river"></div>
+                  <section id="action-panel" class="scene-toolbar" aria-label="Panel de acciones">
+                    <div class="scene-toolbar-grid">
+                    <button class="scene-tool-btn" id="action-view-parameters" data-view="parameters" type="button" title="Parametros" aria-label="Parametros">
+                      <svg class="scene-tool-icon" viewBox="0 0 64 64" aria-hidden="true">
+                        <rect x="21" y="10" width="8" height="17" fill="#d9f2ff" stroke="#111" stroke-width="3" />
+                        <path d="M24 27 15 50h24L29 27Z" fill="#a9def8" stroke="#111" stroke-width="3" />
+                        <rect x="18" y="36" width="18" height="5" fill="#4db6dd" />
+                        <circle cx="45" cy="18" r="5" fill="#4d63c7" stroke="#111" stroke-width="3" />
+                        <circle cx="49" cy="32" r="8" fill="#f0c84c" stroke="#111" stroke-width="3" />
+                      </svg>
+                    </button>
+                    <button class="scene-tool-btn" id="action-view-maintenance" data-view="maintenance" type="button" title="Mantenimiento" aria-label="Mantenimiento">
+                      <svg class="scene-tool-icon" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M18 17c2-3 6-5 10-5l-5 8 4 4 8-5c0 4-2 8-5 10l13 13-4 4-13-13c-2 1-4 2-7 2-6 0-11-5-11-11 0-3 1-6 3-7l7 7 4-4-4-3Z" fill="#7aa7cf" stroke="#111" stroke-width="3" />
+                        <path d="m39 14 5 5-8 8-5-5 8-8Zm5-4 8 8-3 3-8-8 3-3Z" fill="#d09a58" stroke="#111" stroke-width="3" />
+                      </svg>
+                    </button>
+                    <button class="scene-tool-btn" id="action-view-chemicals" data-view="chemicals" type="button" title="Quimicos" aria-label="Quimicos">
+                      <svg class="scene-tool-icon" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M24 10h8v9l10 18c3 6-1 13-8 13H20c-7 0-11-7-8-13l12-18v-9Z" fill="#f0d0ff" stroke="#111" stroke-width="3" />
+                        <path d="M18 38c4-3 8-1 12 1s8 4 16 0v7c-2 4-5 6-12 6H20c-5 0-8-2-10-6v-8Z" fill="#a84fd1" />
+                        <circle cx="44" cy="19" r="4" fill="#f7e78a" stroke="#111" stroke-width="3" />
+                      </svg>
+                    </button>
+                    <button class="scene-tool-btn" id="action-view-summary" data-view="summary" type="button" title="Resumen" aria-label="Resumen">
+                      <svg class="scene-tool-icon" viewBox="0 0 64 64" aria-hidden="true">
+                        <rect x="11" y="43" width="42" height="4" fill="#111" />
+                        <rect x="16" y="33" width="7" height="10" fill="#f5d94e" stroke="#111" stroke-width="3" />
+                        <rect x="28" y="23" width="7" height="20" fill="#7ecf66" stroke="#111" stroke-width="3" />
+                        <rect x="40" y="15" width="7" height="28" fill="#f18a3c" stroke="#111" stroke-width="3" />
+                        <path d="m12 24 9-7 7 5 11-10 9 6" fill="none" stroke="#4d63c7" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" />
+                      </svg>
+                    </button>
+                    <button class="scene-tool-btn" id="action-view-store" data-view="store" type="button" title="Tienda de equipos" aria-label="Tienda de equipos">
+                      <svg class="scene-tool-icon" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M16 18h30l-3 16H22L16 18Z" fill="#cfd7de" stroke="#111" stroke-width="3" />
+                        <path d="M14 14h7l2 4" fill="none" stroke="#7b5a35" stroke-width="5" stroke-linecap="square" />
+                        <circle cx="25" cy="43" r="4" fill="#7aa7cf" stroke="#111" stroke-width="3" />
+                        <circle cx="40" cy="43" r="4" fill="#7aa7cf" stroke="#111" stroke-width="3" />
+                        <path d="M48 17h5v5h4v5h-4v5h-5v-5h-5v-5h5v-5Z" fill="#f5d94e" stroke="#111" stroke-width="3" />
+                      </svg>
+                    </button>
+                    <button class="scene-tool-btn" id="action-view-export" data-view="export" type="button" title="Exportar CSV" aria-label="Exportar CSV">
+                      <svg class="scene-tool-icon" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M24 11h18l9 9v29H24V11Z" fill="#f3f6fb" stroke="#111" stroke-width="3" />
+                        <path d="M42 11v11h10" fill="#d6e4f6" stroke="#111" stroke-width="3" />
+                        <path d="M12 32h18" fill="none" stroke="#4d63c7" stroke-width="6" stroke-linecap="square" />
+                        <path d="m23 24 9 8-9 8" fill="none" stroke="#4d63c7" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" />
+                        <rect x="30" y="33" width="14" height="5" fill="#f0b342" />
+                        <rect x="30" y="41" width="11" height="5" fill="#4d63c7" />
+                      </svg>
+                    </button>
+                    <button class="scene-tool-btn" id="action-view-glossary" data-view="glossary" type="button" title="Glosario" aria-label="Glosario">
+                      <svg class="scene-tool-icon" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M13 15h17c5 0 8 2 10 5 2-3 5-5 10-5h1v34h-1c-6 0-9 2-11 5-2-3-5-5-10-5H13V15Z" fill="#f0dec1" stroke="#111" stroke-width="3" />
+                        <path d="M32 20v28" fill="none" stroke="#6a4b30" stroke-width="3" />
+                        <path d="M18 24h9M18 30h9M37 24h9M37 30h9" fill="none" stroke="#4d63c7" stroke-width="3" stroke-linecap="square" />
+                      </svg>
+                    </button>
+                    </div>
+                    <button class="scene-run-btn" id="action-run-week" data-action="run-week" type="button" title="Ejecutar semana" aria-label="Ejecutar semana">
+                      <svg class="scene-run-icon" viewBox="0 0 140 84" aria-hidden="true">
+                        <path d="M15 26h46v-13l39 29-39 29V58H15V26Z" fill="#f3d33f" stroke="#111" stroke-width="6" stroke-linejoin="miter" />
+                        <circle cx="36" cy="50" r="11" fill="#d7dde2" stroke="#111" stroke-width="6" />
+                        <circle cx="36" cy="50" r="4" fill="#f2d34c" stroke="#111" stroke-width="4" />
+                        <path d="M36 27v-9M36 73v-9M13 50H4M68 50h-9M20 34l-6-6M53 67l-6-6M20 66l-6 6M53 33l-6 6" fill="none" stroke="#8f959a" stroke-width="6" stroke-linecap="square" />
+                        <circle cx="55" cy="25" r="11" fill="#f1f2f3" stroke="#111" stroke-width="6" />
+                        <path d="M55 18v8h6" fill="none" stroke="#4d4f53" stroke-width="5" stroke-linecap="square" />
+                      </svg>
+                    </button>
+                  </section>
+                  <button id="river-hotspot" class="river-hotspot" type="button" title="Descarga al rio receptor">Rio receptor</button>
+                  <div id="iso-modules-layer" class="iso-modules-layer"></div>
+                  <section class="scene-status-bar" aria-label="Estado de operacion">
+                    <div class="metric-chip"><span>Semana</span><strong id="metric-week">0/12</strong></div>
+                    <div class="metric-chip"><span>Evento</span><strong id="metric-event">-</strong></div>
+                    <div class="metric-chip"><span>Cumplimiento</span><strong id="metric-compliance">0%</strong></div>
+                    <div class="metric-chip"><span>Impacto</span><strong id="metric-impact">0</strong></div>
+                    <div class="metric-chip"><span>Costos</span><strong id="metric-cost">$0</strong></div>
+                  </section>
                 </div>
-                <div class="action-grid">
-                  <button class="btn" id="action-view-parameters" data-view="parameters">Parametros</button>
-                  <button class="btn" id="action-view-maintenance" data-view="maintenance">Mantenimiento</button>
-                  <button class="btn" id="action-view-chemicals" data-view="chemicals">Quimicos</button>
-                  <button class="btn" id="action-view-summary" data-view="summary">Resumen</button>
-                  <button class="btn" id="action-view-coag" data-view="coagLab">Lab coagulacion</button>
-                  <button class="btn" id="action-view-chlor" data-view="chlorLab">Lab cloracion</button>
-                  <button class="btn" id="action-view-store" data-view="store">Tienda equipos</button>
-                  <button class="btn" id="action-view-export" data-view="export">Exportar CSV</button>
-                  <button class="btn" id="action-view-glossary" data-view="glossary">Glosario</button>
-                  <button class="btn primary execute-week-btn" id="action-run-week" data-action="run-week">Ejecutar semana</button>
-                </div>
-              </section>
-              <div class="scene-head">
-                <h3>Entorno isometrico de PTAR</h3>
-                <p>Inspeccione unidades y riesgos directamente en la planta.</p>
-              </div>
-              <div id="iso-scene" class="iso-scene">
-                <img id="iso-scene-bg" class="iso-scene-bg" alt="" />
-                <div class="iso-grid"></div>
-                <div class="iso-piping"></div>
-                <div class="iso-river"></div>
-                <button id="river-hotspot" class="river-hotspot" type="button" title="Descarga al rio receptor">Rio receptor</button>
-                <div id="iso-modules-layer" class="iso-modules-layer"></div>
               </div>
             </section>
           </div>

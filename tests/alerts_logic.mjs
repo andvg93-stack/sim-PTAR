@@ -65,6 +65,20 @@ function getWarnings(state, moduleId) {
 }
 
 {
+  const state = buildState(["equalization", "activatedSludge"], { dbo: 320 }, { equalized: true });
+  const snapshot = getModuleOperationSnapshot(state, "activatedSludge");
+  assert.equal(snapshot.warnings.organicOverload, true, "La ecualizacion sola amortigua picos, pero no debe eliminar una alerta organica si la DBO sigue alta.");
+  assert.ok(snapshot.incomingWater.dbo > 250, "La DBO amortiguada por ecualizacion sola debe seguir encima del umbral de sobrecarga.");
+}
+
+{
+  const state = buildState(["equalization", "primarySed", "activatedSludge"], { dbo: 320 }, { equalized: true });
+  const snapshot = getModuleOperationSnapshot(state, "activatedSludge");
+  assert.equal(snapshot.warnings.organicOverload, false, "Ecualizacion + sedimentacion primaria deben poder quitar la alerta organica en el influente base.");
+  assert.ok(snapshot.incomingWater.dbo < 250, "La DBO a la entrada del biologico debe bajar del umbral con pretratamiento suficiente.");
+}
+
+{
   const state = buildState(["rapidFilter"], { turbidity: 220 });
   const warnings = getWarnings(state, "rapidFilter");
   assert.equal(warnings.turbidityOverload, true, "La filtracion debe marcar sobrecarga con turbidez alta directa.");
@@ -91,9 +105,21 @@ function getWarnings(state, moduleId) {
 }
 
 {
+  const state = buildState(["primarySed"], { dbo: 200 }, { eventId: "powerOutage" });
+  const warnings = getWarnings(state, "primarySed");
+  assert.equal(warnings.powerEvent, false, "El corte electrico no debe alertar a unidades no electricas/no biologicas.");
+}
+
+{
   const state = buildState(["uv"], { turbidity: 10 }, { eventId: "powerOutage" });
   const warnings = getWarnings(state, "uv");
   assert.equal(warnings.powerEvent, true, "El corte electrico debe alertar a UV.");
+}
+
+{
+  const state = buildState(["coagFloc"], { turbidity: 90 }, { eventId: "clogging", weeklySettings: { coagDose: 40 } });
+  const warnings = getWarnings(state, "coagFloc");
+  assert.equal(warnings.cloggingEvent, false, "La colmatacion no debe alertar a unidades que no son de filtracion.");
 }
 
 {

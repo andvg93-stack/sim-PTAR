@@ -54,7 +54,7 @@ async function main() {
   assertCondition(selectedState.activeContextView === "moduleDetail", "Module selection did not open detail view.");
   assertCondition(Boolean(selectedState.selectedModuleId), "Module selection did not set selectedModuleId.");
 
-  await page.locator("#iso-scene").click({ position: { x: 40, y: 40 } });
+  await page.locator("#iso-scene").click({ position: { x: 520, y: 120 } });
   const clearedState = await readState(page);
   assertCondition(clearedState.activeContextView === "parameters", "Background click did not switch to parameters.");
   assertCondition(clearedState.selectedModuleId === null, "Background click did not clear selectedModuleId.");

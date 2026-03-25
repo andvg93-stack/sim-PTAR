@@ -46,6 +46,7 @@ const els = {
   metricCompliance: document.getElementById("metric-compliance"),
   metricImpact: document.getElementById("metric-impact"),
   metricCost: document.getElementById("metric-cost"),
+  sceneViewport: document.getElementById("scene-viewport"),
   isoScene: document.getElementById("iso-scene"),
   isoSceneBg: document.getElementById("iso-scene-bg"),
   isoModulesLayer: document.getElementById("iso-modules-layer"),
@@ -146,6 +147,7 @@ function normalizeSceneSprite(raw, index) {
 function applySceneBackground() {
   if (!els.isoScene || !els.isoSceneBg) return;
   els.isoScene.style.aspectRatio = `${sceneLayout.workspace.width} / ${sceneLayout.workspace.height}`;
+  fitSceneToViewport();
   if (sceneLayout.backgroundImageData) {
     els.isoSceneBg.src = sceneLayout.backgroundImageData;
     els.isoScene.classList.add("has-custom-scene");
@@ -153,6 +155,29 @@ function applySceneBackground() {
   }
   els.isoSceneBg.removeAttribute("src");
   els.isoScene.classList.remove("has-custom-scene");
+}
+
+function fitSceneToViewport() {
+  if (!els.sceneViewport || !els.isoScene) return;
+
+  const availableWidth = Math.max(1, els.sceneViewport.clientWidth);
+  const availableHeight = Math.max(1, els.sceneViewport.clientHeight);
+  const workspaceWidth = Math.max(1, sceneLayout.workspace.width || DEFAULT_SCENE_WORKSPACE.width);
+  const workspaceHeight = Math.max(1, sceneLayout.workspace.height || DEFAULT_SCENE_WORKSPACE.height);
+  const ratio = workspaceWidth / workspaceHeight;
+
+  let width = availableWidth;
+  let height = width / ratio;
+
+  if (height > availableHeight) {
+    height = availableHeight;
+    width = height * ratio;
+  }
+
+  const scale = Math.max(0.34, Math.min(1.35, width / workspaceWidth));
+  els.isoScene.style.width = `${width}px`;
+  els.isoScene.style.height = `${height}px`;
+  els.isoScene.style.setProperty("--scene-scale", String(scale));
 }
 
 function applySimulatorSceneLayout(data) {
@@ -223,6 +248,7 @@ function showScreen(screen) {
   }
   state.screen = screen;
   document.body.classList.toggle("operate-mode", screen === "operate");
+  fitSceneToViewport();
 }
 
 function getInstalledOrdered() {
@@ -1245,6 +1271,7 @@ function renderHeader() {
 }
 
 function renderOperateUI() {
+  fitSceneToViewport();
   renderIsometricScene();
   renderActionPanelActive();
   renderEquipmentStoreWindow();
@@ -1570,6 +1597,7 @@ function setupEventHandlers() {
   });
 
   window.addEventListener("keydown", handleKeyboardFlow);
+  window.addEventListener("resize", fitSceneToViewport);
 }
 
 function renderTextState() {
@@ -1584,7 +1612,7 @@ function renderTextState() {
     selectedSceneTarget: ui.selectedSceneTarget,
     hasLegacyLeftColumn: Boolean(document.getElementById("installed-modules")),
     controlPanelSplit: Boolean(document.getElementById("context-panel") && document.getElementById("action-panel")),
-    topActionBar: Boolean(document.querySelector(".top-action-bar")),
+    topActionBar: Boolean(document.querySelector(".scene-toolbar")),
     openInfoWindows: Array.from(infoWindowRefs.keys()).filter((view) => isInfoWindowOpen(view)),
     storeWindowOpen: isStoreWindowOpen(),
     sceneLayoutStatus: sceneLayout.status,
@@ -1602,6 +1630,7 @@ function renderTextState() {
 function bootstrap() {
   setupEventHandlers();
   void loadSimulatorSceneLayout();
+  fitSceneToViewport();
   const params = new URLSearchParams(window.location.search);
   ui.testMode = params.get("testMode") === "operate";
   if (ui.testMode) {
